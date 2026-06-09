@@ -71,6 +71,76 @@ const countObserver = new IntersectionObserver(
 
 counters.forEach((counter) => countObserver.observe(counter));
 
+const testimonialCards = document.querySelectorAll(".testimonial-card");
+const testimonialButtons = document.querySelectorAll(".testimonial-arrow");
+const testimonialDots = document.querySelectorAll(".testimonial-dots span");
+const testimonialReviews = [
+  {
+    quote: "Divine Frank Realty helped us secure a beautiful farmhouse in Chattarpur that was never listed anywhere. Their knowledge, network and approach are second to none.",
+    initials: "RM",
+    name: "Rohit Malhotra",
+    location: "Gurgaon",
+  },
+  {
+    quote: "From shortlisting to legal verification and final possession, Aman and his team handled everything seamlessly. Highly professional and extremely trustworthy.",
+    initials: "NM",
+    name: "Neha & Arjun Mehta",
+    location: "South Delhi",
+  },
+  {
+    quote: "We were looking for a peaceful weekend home for our family, and Divine Frank Realty found us the perfect estate. The entire experience was exceptional.",
+    initials: "VS",
+    name: "Vikram Singh",
+    location: "Noida",
+  },
+  {
+    quote: "Their understanding of the South Delhi farm belt saved us months of searching. Every option shown to us was relevant, verified and thoughtfully curated.",
+    initials: "AK",
+    name: "Ananya Khanna",
+    location: "New Delhi",
+  },
+  {
+    quote: "The team gave us clear advice, realistic pricing and complete confidence during documentation. It felt like working with advisors, not brokers.",
+    initials: "RS",
+    name: "Raghav Sharma",
+    location: "Chattarpur",
+  },
+  {
+    quote: "Divine Frank Realty handled our farmhouse sale with discretion and precision. Their buyer network and negotiation support made all the difference.",
+    initials: "MG",
+    name: "Meera Gupta",
+    location: "South Delhi",
+  },
+];
+
+let testimonialIndex = 0;
+
+function renderTestimonials() {
+  if (!testimonialCards.length) return;
+  testimonialCards.forEach((card, offset) => {
+    const review = testimonialReviews[(testimonialIndex + offset) % testimonialReviews.length];
+    card.innerHTML = `
+      <span class="quote-mark">"</span>
+      <p>${review.quote}</p>
+      <div class="client"><span>${review.initials}</span><div><strong>${review.name}</strong><small>${review.location}</small></div></div>
+    `;
+  });
+
+  testimonialDots.forEach((dot, index) => {
+    dot.classList.toggle("active", index === Math.floor(testimonialIndex / 3) % testimonialDots.length);
+  });
+}
+
+testimonialButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const isPrevious = button.getAttribute("aria-label")?.toLowerCase().includes("previous");
+    testimonialIndex = (testimonialIndex + (isPrevious ? -3 : 3) + testimonialReviews.length) % testimonialReviews.length;
+    renderTestimonials();
+  });
+});
+
+renderTestimonials();
+
 document.querySelectorAll("form").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
